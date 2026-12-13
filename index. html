@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b12">
+<title>UBAIDULLAH_MD | WhatsApp Pairing</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #030609;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 25px 15px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== DISCO BACKGROUND ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 247, 255, 0.6) 0%, transparent 35%),
+    radial-gradient(circle at 85% 15%, rgba(255, 0, 80, 0.6) 0%, transparent 35%),
+    radial-gradient(circle at 15% 85%, rgba(0, 255, 120, 0.6) 0%, transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(255, 220, 0, 0.6) 0%, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(180, 0, 255, 0.35) 0%, transparent 50%),
+    #030609;
+  background-size: 150% 150%;
+  animation: discoBg 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes discoBg {
+  0% { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 50% 50%; filter: hue-rotate(0deg) brightness(1); }
+  25% { background-position: 50% 20%, 80% 40%, 20% 80%, 60% 20%, 30% 70%; filter: hue-rotate(90deg) brightness(1.3); }
+  50% { background-position: 100% 100%, 0% 100%, 100% 0%, 0% 0%, 70% 30%; filter: hue-rotate(180deg) brightness(1); }
+  75% { background-position: 20% 80%, 40% 20%, 80% 40%, 20% 60%, 50% 50%; filter: hue-rotate(270deg) brightness(1.4); }
+  100% { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 50% 50%; filter: hue-rotate(360deg) brightness(1); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0px,
+    transparent 90px,
+    rgba(0,247,255,0.12) 90px,
+    rgba(255,0,80,0.12) 110px,
+    transparent 110px,
+    transparent 200px,
+    rgba(255,220,0,0.12) 200px,
+    rgba(0,255,120,0.12) 220px
+  );
+  animation: beams 1.2s linear infinite;
+}
+
+@keyframes beams {
+  0% { transform: translateX(-50px) rotate(0deg); opacity: 0.7; }
+  50% { transform: translateX(50px) rotate(2deg); opacity: 1; }
+  100% { transform: translateX(-50px) rotate(0deg); opacity: 0.7; }
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-area {
+  width: 190px;
+  height: 190px;
+  margin: 10px auto 25px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-area::before,
+.profile-area::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  border-top-color: #00f7ff;
+  border-bottom-color: #ff0055;
+  border-left-color: #00ff78;
+  border-right-color: #ffdd00;
+  filter: drop-shadow(0 0 10px #00eaff);
+  animation: rotate 1.2s linear infinite, discoRing 0.8s linear infinite;
+}
+
+.profile-area::after {
+  inset: -16px;
+  border-width: 2px;
+  border-top-color: #ffdd00;
+  border-bottom-color: #00ff78;
+  border-left-color: #ff0055;
+  border-right-color: #00f7ff;
+  animation: rotate 1.8s linear infinite reverse, discoRing 0.6s linear infinite;
+}
+
+@keyframes discoRing {
+  0% { filter: drop-shadow(0 0 10px #00eaff) brightness(1); }
+  25% { filter: drop-shadow(0 0 15px #ff0055) brightness(1.5); }
+  50% { filter: drop-shadow(0 0 10px #00ff78) brightness(1); }
+  75% { filter: drop-shadow(0 0 15px #ffdd00) brightness(1.5); }
+  100% { filter: drop-shadow(0 0 10px #00eaff) brightness(1); }
+}
+
+.profile-area img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 0 20px #00d9ff, 0 0 50px #ff0055;
+  position: relative;
+  z-index: 2;
+  animation: imgDisco 1s ease-in-out infinite alternate;
+}
+
+@keyframes imgDisco {
+  0% { box-shadow: 0 0 20px #00d9ff, 0 0 50px #007bff; border-color: #00eaff; }
+  25% { box-shadow: 0 0 25px #ff0055, 0 0 60px #ff0055; border-color: #ff0055; }
+  50% { box-shadow: 0 0 25px #00ff78, 0 0 60px #00ff78; border-color: #00ff78; }
+  75% { box-shadow: 0 0 25px #ffdd00, 0 0 60px #ffdd00; border-color: #ffdd00; }
+  100% { box-shadow: 0 0 20px #b400ff, 0 0 50px #b400ff; border-color: #fff; }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== FIRE TYPING TITLE - UBAIDULLAH_MD ===== */
+h1 {
+  font-size: 29px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  min-height: 36px;
+  /* Fire gradient */
+  background: linear-gradient(180deg, #fff200 0%, #ffdd00 20%, #ff9500 40%, #ff3d00 60%, #ff0000 80%, #b30000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Fire glow + flicker */
+  filter: drop-shadow(0 0 8px #ff9500) drop-shadow(0 0 18px #ff3d00) drop-shadow(0 4px 20px #ff0000);
+  animation: fireFlicker 0.18s infinite alternate;
+}
+
+@keyframes fireFlicker {
+  0% { filter: drop-shadow(0 0 6px #ffdd00) drop-shadow(0 0 14px #ff9500) drop-shadow(0 2px 18px #ff3d00); transform: scale(1) translateY(0); }
+  50% { filter: drop-shadow(0 0 10px #ff9500) drop-shadow(0 0 22px #ff3d00) drop-shadow(0 0 28px #ff0000); transform: scale(1.01) translateY(-0.5px); }
+  100% { filter: drop-shadow(0 0 8px #fff200) drop-shadow(0 0 16px #ff9500) drop-shadow(0 4px 22px #ff0000); transform: scale(1) translateY(0.5px); }
+}
+
+/* Typing cursor */
+#fireTitle::after {
+  content: "|";
+  color: #ff9500;
+  -webkit-text-fill-color: #ff9500;
+  animation: blink 0.6s infinite;
+  margin-left: 2px;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.subtitle {
+  color: #b5d8e6;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.status {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid #00e676;
+  border-radius: 25px;
+  color: #00e676;
+  font-size: 13px;
+  margin-bottom: 22px;
+  box-shadow: 0 0 12px #00e67633;
+  animation: statusDisco 0.8s linear infinite alternate;
+}
+
+@keyframes statusDisco {
+  0% { border-color: #00e676; color: #00e676; box-shadow: 0 0 12px #00e676; }
+  50% { border-color: #ff0055; color: #ff0055; box-shadow: 0 0 18px #ff0055; }
+  100% { border-color: #00eaff; color: #00eaff; box-shadow: 0 0 12px #00eaff; }
+}
+
+.card {
+  background: rgba(10, 30, 42, 0.88);
+  border: 1px solid #16465b;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 25px #0008;
+}
+
+.card h2 {
+  font-size: 18px;
+  color: #00eaff;
+  margin-bottom: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #28748b;
+  background: #06121b;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 13px;
+}
+
+input:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 10px #00cfff55;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00a8d8, #00e6d2);
+  color: #00151b;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+  animation: btnDisco 1.5s linear infinite;
+}
+
+@keyframes btnDisco {
+  0% { background: linear-gradient(90deg, #00a8d8, #00e6d2); box-shadow: 0 0 10px #00eaff; }
+  25% { background: linear-gradient(90deg, #ff0055, #ff8a00); box-shadow: 0 0 15px #ff0055; }
+  50% { background: linear-gradient(90deg, #00ff78, #00eaff); box-shadow: 0 0 15px #00ff78; }
+  75% { background: linear-gradient(90deg, #ffdd00, #ff0055); box-shadow: 0 0 15px #ffdd00; }
+  100% { background: linear-gradient(90deg, #00a8d8, #00e6d2); box-shadow: 0 0 10px #00eaff; }
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+  animation: none;
+}
+
+.result {
+  display: none;
+  margin-top: 17px;
+  padding: 15px;
+  border: 1px dashed #00eaff;
+  border-radius: 12px;
+  background: #061a24;
+}
+
+.result h3 {
+  color: #00eaff;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+#pairCode {
+  font-size: 25px;
+  letter-spacing: 5px;
+  color: #00ffad;
+  font-weight: bold;
+  margin: 12px 0;
+  animation: codeDisco 0.8s linear infinite;
+}
+
+@keyframes codeDisco {
+  0% { color: #00ffad; }
+  25% { color: #ff0055; }
+  50% { color: #ffdd00; }
+  75% { color: #00eaff; }
+  100% { color: #00ffad; }
+}
+
+.copy-btn {
+  background: #123c4c;
+  color: white;
+  border: 1px solid #00bfe8;
+  animation: none;
+}
+
+.divider {
+  color: #80aeba;
+  margin: 20px 0;
+  font-size: 13px;
+}
+
+.qr-box {
+  display: none;
+  margin-top: 15px;
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.qr-box img {
+  max-width: 220px;
+  width: 100%;
+  display: block;
+  margin: auto;
+}
+
+.instructions {
+  text-align: left;
+  line-height: 1.8;
+  color: #c2dce5;
+  font-size: 13px;
+}
+
+.instructions h3 {
+  color: #00eaff;
+  margin-bottom: 10px;
+}
+
+.owner {
+  margin: 20px 0;
+  color: #00eaff;
+  font-size: 14px;
+  animation: titleDisco 1.2s linear infinite;
+}
+
+@keyframes titleDisco {
+  0% { color: #00eaff; text-shadow: 0 0 15px #00eaff; }
+  25% { color: #ff0055; text-shadow: 0 0 15px #ff0055; }
+  50% { color: #00ff78; text-shadow: 0 0 15px #00ff78; }
+  75% { color: #ffdd00; text-shadow: 0 0 15px #ffdd00; }
+  100% { color: #00eaff; text-shadow: 0 0 15px #00eaff; }
+}
+
+footer {
+  color: #7194a1;
+  font-size: 12px;
+  margin-top: 25px;
+  padding-bottom: 20px;
+}
+
+#message {
+  font-size: 13px;
+  color: #ffd66b;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="profile-area">
+    <img src="profile.jpg" alt="Ubaidullah">
+  </div>
+
+  <h1 id="fireTitle"></h1>
+  <p class="subtitle">Official WhatsApp Bot Pairing</p>
+
+  <div class="status">● STATUS ONLINE</div>
+
+  <div class="card">
+    <h2>WhatsApp Number Pairing</h2>
+
+    <input
+      type="tel"
+      id="phone"
+      placeholder="923XXXXXXXXX"
+      autocomplete="tel"
+    >
+
+    <button id="pairButton" onclick="getPairingCode()">
+      GET 8-DIGIT PAIRING CODE
+    </button>
+
+    <div class="result" id="pairResult">
+      <h3>YOUR PAIRING CODE</h3>
+      <div id="pairCode"></div>
+      <button class="copy-btn" onclick="copyCode()">
+        COPY CODE
+      </button>
+    </div>
+
+    <div class="divider">──────── OR ────────</div>
+
+    <h2>Connect With QR Code</h2>
+
+    <button id="qrButton" onclick="getQRCode()">
+      GENERATE QR CODE
+    </button>
+
+    <div class="qr-box" id="qrResult">
+      <img id="qrImage" alt="WhatsApp QR Code">
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <div class="card instructions">
+    <h3>How To Connect?</h3>
+    <p>1. Open WhatsApp on your phone.</p>
+    <p>2. Go to Linked Devices.</p>
+    <p>3. Select Link a Device.</p>
+    <p>4. Choose Link with phone number instead for pairing code.</p>
+    <p>5. Enter your 8-digit pairing code.</p>
+  </div>
+
+  <div class="owner">
+    OWNER: <b>UBAIDULLAH BALOCH</b>
+  </div>
+
+  <footer>
+    Powered by UBAIDULLAH_MD<br>
+    © 2026 All Rights Reserved
+  </footer>
+
+</div>
+
+<script>
+// ===== FIRE TYPING EFFECT - U B A I D U L L A H _ M D =====
+const fireText = "UBAIDULLAH_MD";
+let fireIndex = 0;
+const fireTitle = document.getElementById("fireTitle");
+
+function typeFire() {
+  if (fireIndex <= fireText.length) {
+    fireTitle.textContent = fireText.slice(0, fireIndex);
+    fireIndex++;
+    setTimeout(typeFire, 180); // speed - 180ms per letter
+  } else {
+    // 2 sec ruk kar phir se type hoga
+    setTimeout(() => {
+      fireIndex = 0;
+      typeFire();
+    }, 2000);
+  }
+}
+typeFire();
+
+// Replace this with your real Termux backend URL.
+const API_BASE = "https://YOUR-BACKEND-URL";
+
+async function getPairingCode() {
+  const phone = document.getElementById("phone").value
+    .replace(/\D/g, "");
+
+  const message = document.getElementById("message");
+  const button = document.getElementById("pairButton");
+
+  document.getElementById("pairResult").style.display = "none";
+  document.getElementById("qrResult").style.display = "none";
+
+  if (!/^\d{10,15}$/.test(phone)) {
+    message.textContent = "Please enter a valid WhatsApp number with country code.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+  message.textContent = "Requesting pairing code...";
+
+  try {
+    const response = await fetch(API_BASE + "/api/pair", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({phone})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.pairingCode) {
+      throw new Error(data.message || "Pairing code unavailable.");
+    }
+
+    document.getElementById("pairCode").textContent =
+      data.pairingCode;
+
+    document.getElementById("pairResult").style.display = "block";
+    message.textContent = "Use this code in WhatsApp Linked Devices.";
+
+  } catch (error) {
+    message.textContent = error.message +
+      " Please check your backend connection.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "GET 8-DIGIT PAIRING CODE";
+  }
+}
+
+async function getQRCode() {
+  const message = document.getElementById("message");
+  const button = document.getElementById("qrButton");
+
+  document.getElementById("pairResult").style.display = "none";
+  document.getElementById("qrResult").style.display = "none";
+
+  button.disabled = true;
+  button.textContent = "GENERATING QR...";
+
+  try {
+    const response = await fetch(API_BASE + "/api/qr");
+    const data = await response.json();
+
+    if (!response.ok || !data.qrDataUrl) {
+      throw new Error(data.message || "QR code unavailable.");
+    }
+
+    document.getElementById("qrImage").src = data.qrDataUrl;
+    document.getElementById("qrResult").style.display = "block";
+    message.textContent = "Scan this QR code using WhatsApp Linked Devices.";
+
+  } catch (error) {
+    message.textContent = error.message +
+      " Please check your backend connection.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "GENERATE QR CODE";
+  }
+}
+
+function copyCode() {
+  const code = document.getElementById("pairCode").textContent;
+
+  if (!code) return;
+
+  navigator.clipboard.writeText(code)
+    .then(() => {
+      document.getElementById("message").textContent =
+        "Pairing code copied successfully!";
+    })
+    .catch(() => {
+      document.getElementById("message").textContent =
+        "Please copy the code manually.";
+    });
+}
+</script>
+
+</body>
+</html>
