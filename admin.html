@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b12">
+<title>UBAIDULLAH_MD | Owner Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:#030609;
+ color:white;
+ display:flex;
+ justify-content:center;
+ padding:25px 15px;
+ position:relative;
+ overflow-x:hidden;
+}
+
+/* DISCO BACKGROUND */
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(circle at 15% 20%,rgba(0,247,255,.6),transparent 35%),
+ radial-gradient(circle at 85% 15%,rgba(255,0,80,.6),transparent 35%),
+ radial-gradient(circle at 15% 85%,rgba(0,255,120,.6),transparent 35%),
+ radial-gradient(circle at 85% 85%,rgba(255,220,0,.6),transparent 35%),
+ radial-gradient(circle at 50% 50%,rgba(180,0,255,.35),transparent 50%),
+ #030609;
+ background-size:150% 150%;
+ animation:discoBg 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes discoBg{
+ 0%{filter:hue-rotate(0deg) brightness(1)}
+ 25%{filter:hue-rotate(90deg) brightness(1.3)}
+ 50%{filter:hue-rotate(180deg) brightness(1)}
+ 75%{filter:hue-rotate(270deg) brightness(1.4)}
+ 100%{filter:hue-rotate(360deg) brightness(1)}
+}
+
+body::after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:repeating-linear-gradient(
+  115deg,transparent 0,transparent 90px,
+  rgba(0,247,255,.12) 90px,
+  rgba(255,0,80,.12) 110px,
+  transparent 110px,transparent 200px,
+  rgba(255,220,0,.12) 200px,
+  rgba(0,255,120,.12) 220px
+ );
+ animation:beams 1.2s linear infinite;
+}
+
+@keyframes beams{
+ 0%{transform:translateX(-50px)}
+ 50%{transform:translateX(50px) rotate(2deg)}
+ 100%{transform:translateX(-50px)}
+}
+
+.container{
+ width:100%;
+ max-width:430px;
+ text-align:center;
+ position:relative;
+ z-index:2;
+}
+
+/* OWNER PHOTO */
+.profile-area{
+ width:165px;
+ height:165px;
+ margin:20px auto 28px;
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.profile-area::before,
+.profile-area::after{
+ content:"";
+ position:absolute;
+ inset:-9px;
+ border-radius:50%;
+ border:4px solid transparent;
+ border-top-color:#00f7ff;
+ border-bottom-color:#ff0055;
+ border-left-color:#00ff78;
+ border-right-color:#ffdd00;
+ filter:drop-shadow(0 0 10px #00eaff);
+ animation:rotate 1.2s linear infinite,discoRing .8s linear infinite;
+}
+
+.profile-area::after{
+ inset:-16px;
+ border-width:2px;
+ animation:rotate 1.8s linear infinite reverse,discoRing .6s linear infinite;
+}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+@keyframes discoRing{
+ 0%{filter:drop-shadow(0 0 10px #00eaff)}
+ 25%{filter:drop-shadow(0 0 15px #ff0055)}
+ 50%{filter:drop-shadow(0 0 10px #00ff78)}
+ 75%{filter:drop-shadow(0 0 15px #ffdd00)}
+ 100%{filter:drop-shadow(0 0 10px #00eaff)}
+}
+
+.profile-area img{
+ width:100%;
+ height:100%;
+ border-radius:50%;
+ object-fit:cover;
+ border:3px solid white;
+ box-shadow:0 0 20px #00d9ff;
+ position:relative;
+ z-index:2;
+ animation:imgDisco 1s ease-in-out infinite alternate;
+}
+
+@keyframes imgDisco{
+ 0%{box-shadow:0 0 20px #00d9ff,0 0 50px #007bff;border-color:#00eaff}
+ 25%{box-shadow:0 0 25px #ff0055,0 0 60px #ff0055;border-color:#ff0055}
+ 50%{box-shadow:0 0 25px #00ff78,0 0 60px #00ff78;border-color:#00ff78}
+ 75%{box-shadow:0 0 25px #ffdd00,0 0 60px #ffdd00;border-color:#ffdd00}
+ 100%{box-shadow:0 0 20px #b400ff,0 0 50px #b400ff;border-color:white}
+}
+
+/* FIRE TITLE */
+h1{
+ font-size:29px;
+ letter-spacing:2px;
+ margin-bottom:8px;
+ min-height:36px;
+ background:linear-gradient(180deg,#fff200,#ffdd00 20%,#ff9500 40%,#ff3d00 60%,#ff0000 80%,#b30000);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 8px #ff9500) drop-shadow(0 0 18px #ff3d00);
+ animation:fireFlicker .18s infinite alternate;
+}
+
+@keyframes fireFlicker{
+ 0%{filter:drop-shadow(0 0 6px #ffdd00) drop-shadow(0 0 14px #ff9500)}
+ 50%{filter:drop-shadow(0 0 10px #ff9500) drop-shadow(0 0 22px #ff3d00)}
+ 100%{filter:drop-shadow(0 0 8px #fff200) drop-shadow(0 0 16px #ff9500)}
+}
+
+#fireTitle::after{
+ content:"|";
+ color:#ff9500;
+ -webkit-text-fill-color:#ff9500;
+ animation:blink .6s infinite;
+ margin-left:2px;
+}
+
+@keyframes blink{
+ 0%,50%{opacity:1}
+ 51%,100%{opacity:0}
+}
+
+.subtitle{color:#b5d8e6;font-size:14px;margin-bottom:18px}
+
+.status{
+ display:inline-block;
+ padding:8px 18px;
+ border:1px solid #00e676;
+ border-radius:25px;
+ color:#00e676;
+ font-size:13px;
+ margin-bottom:22px;
+ animation:statusDisco .8s linear infinite alternate;
+}
+
+@keyframes statusDisco{
+ 0%{border-color:#00e676;color:#00e676;box-shadow:0 0 12px #00e676}
+ 50%{border-color:#ff0055;color:#ff0055;box-shadow:0 0 18px #ff0055}
+ 100%{border-color:#00eaff;color:#00eaff;box-shadow:0 0 12px #00eaff}
+}
+
+.owner{
+ margin:20px 0;
+ font-size:15px;
+ animation:titleDisco 1.2s linear infinite;
+}
+
+@keyframes titleDisco{
+ 0%{color:#00eaff;text-shadow:0 0 15px #00eaff}
+ 25%{color:#ff0055;text-shadow:0 0 15px #ff0055}
+ 50%{color:#00ff78;text-shadow:0 0 15px #00ff78}
+ 75%{color:#ffdd00;text-shadow:0 0 15px #ffdd00}
+ 100%{color:#00eaff;text-shadow:0 0 15px #00eaff}
+}
+
+/* DASHBOARD CARDS */
+.card{
+ background:rgba(10,30,42,.90);
+ border:1px solid #16465b;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:18px;
+ box-shadow:0 5px 25px #0008;
+ text-align:left;
+}
+
+.card h2{
+ font-size:18px;
+ color:#00eaff;
+ margin-bottom:16px;
+ text-align:center;
+}
+
+input{
+ width:100%;
+ padding:15px;
+ border-radius:10px;
+ border:1px solid #28748b;
+ background:#06121b;
+ color:white;
+ font-size:16px;
+ outline:none;
+ margin-bottom:13px;
+}
+
+input:focus{border-color:#00eaff;box-shadow:0 0 10px #00cfff55}
+
+button{
+ width:100%;
+ padding:14px;
+ border:none;
+ border-radius:10px;
+ color:#00151b;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ animation:btnDisco 1.5s linear infinite;
+}
+
+@keyframes btnDisco{
+ 0%{background:linear-gradient(90deg,#00a8d8,#00e6d2);box-shadow:0 0 10px #00eaff}
+ 25%{background:linear-gradient(90deg,#ff0055,#ff8a00);box-shadow:0 0 15px #ff0055}
+ 50%{background:linear-gradient(90deg,#00ff78,#00eaff);box-shadow:0 0 15px #00ff78}
+ 75%{background:linear-gradient(90deg,#ffdd00,#ff0055);box-shadow:0 0 15px #ffdd00}
+ 100%{background:linear-gradient(90deg,#00a8d8,#00e6d2);box-shadow:0 0 10px #00eaff}
+}
+
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:wait;animation:none}
+
+.item{
+ background:#081827;
+ padding:14px;
+ border-radius:10px;
+ margin:9px 0;
+ color:#c2dce5;
+ font-size:13px;
+ overflow:hidden;
+}
+.item span{float:right;color:#00eaff}
+
+.result{
+ display:none;
+ margin-top:17px;
+ padding:15px;
+ border:1px dashed #00eaff;
+ border-radius:12px;
+ background:#061a24;
+ text-align:center;
+}
+
+#pairCode{
+ font-size:25px;
+ letter-spacing:5px;
+ color:#00ffad;
+ font-weight:bold;
+ margin:12px 0;
+ animation:codeDisco .8s linear infinite;
+}
+
+@keyframes codeDisco{
+ 0%{color:#00ffad}
+ 25%{color:#ff0055}
+ 50%{color:#ffdd00}
+ 75%{color:#00eaff}
+ 100%{color:#00ffad}
+}
+
+.copy-btn{
+ background:#123c4c;
+ color:white;
+ border:1px solid #00bfe8;
+ animation:none;
+}
+
+.message{
+ font-size:13px;
+ color:#ffd66b;
+ margin-top:12px;
+ line-height:1.5;
+ text-align:center;
+}
+
+
+.user-row {
+ background:#081827;
+ border:1px solid #16465b;
+ border-radius:12px;
+ padding:13px;
+ margin-top:12px;
+ overflow-wrap:anywhere;
+}
+.user-row p {
+ color:#c2dce5;
+ font-size:13px;
+ line-height:1.8;
+}
+.user-actions {
+ display:flex;
+ gap:7px;
+ margin-top:12px;
+}
+.user-actions button {
+ width:50%;
+ padding:11px 5px;
+ font-size:11px;
+ animation:none;
+}
+.user-block {background:#a83248;color:white}
+.user-unblock {background:#087c52;color:white}
+.user-remove {background:#682536;color:white}
+.user-refresh {background:#123c4c;color:white}
+
+
+.command-row {
+ background:#081827;
+ border:1px solid #16465b;
+ border-radius:12px;
+ padding:13px;
+ margin-top:10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ color:#c2dce5;
+}
+.command-row button {
+ width:auto;
+ min-width:85px;
+ padding:10px;
+ animation:none;
+}
+.command-on {background:#087c52;color:white}
+.command-off {background:#a83248;color:white}
+
+.hidden{display:none!important}
+
+footer{
+ color:#7194a1;
+ font-size:12px;
+ margin-top:25px;
+ padding-bottom:20px;
+ line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="profile-area">
+  <img src="owner.jpg" alt="Ubaidullah">
+ </div>
+
+ <h1 id="fireTitle"></h1>
+ <p class="subtitle">Official Owner Control Dashboard</p>
+ <div class="status">● OWNER PANEL</div>
+
+ <!-- LOGIN -->
+ <div class="card" id="loginBox">
+  <h2>🔐 OWNER LOGIN</h2>
+  <input type="password" id="ownerKey" placeholder="Enter Owner Secret Key">
+  <button onclick="login()">LOGIN TO DASHBOARD</button>
+  <p class="message" id="loginMessage">Only Owner Can Access This Panel.</p>
+ </div>
+
+ <!-- OWNER DASHBOARD -->
+ <div id="dashboard" class="hidden">
+
+  <div class="card">
+   <h2>👑 OWNER INFORMATION</h2>
+   <div class="item">Owner <span>Ubaidullah BaLoch</span></div>
+   <div class="item">Bot Name <span>UBAIDULLAH_MD</span></div>
+   <div class="item">WhatsApp Status <span id="botStatus">Checking...</span></div>
+   <button onclick="checkStatus()">REFRESH STATUS</button>
+  </div>
+
+  <div class="card">
+   <h2>📱 WHATSAPP PAIRING</h2>
+   <p class="message">Only Owner can request the pairing code.</p>
+   <button id="pairButton" onclick="pairBot()">GENERATE PAIRING CODE</button>
+   <div class="result" id="pairResult">
+    <h3 style="color:#00eaff">YOUR PAIRING CODE</h3>
+    <div id="pairCode"></div>
+    <button class="copy-btn" onclick="copyCode()">COPY CODE</button>
+   </div>
+   <p class="message" id="pairMessage"></p>
+  </div>
+
+  <div class="card">
+   <h2>⚙️ CONTROL CENTER</h2>
+   <h2>👥 USER MANAGEMENT</h2>
+   <button onclick="loadUsers()">🔄 REFRESH USERS</button>
+   <p class="message" id="usersMessage">Loading users...</p>
+   <div id="usersList"></div>
+   <h2>⚙️ COMMANDS CONTROL</h2>
+   <input id="newCommandName" placeholder="Enter command name (e.g. menu)">
+   <button onclick="addCommand()">➕ ADD COMMAND</button>
+   <p class="message" id="commandsMessage">Loading commands...</p>
+   <div id="commandsList"></div>
+   <h2>⚙️ BOT SETTINGS</h2>
+   <div class="item">Owner Access <span>FULL ACCESS</span></div>
+   <div class="item">Other Users Access <span>ISLAMIC ONLY</span></div>
+   <div class="item">Restricted Content Warning <span id="warningStatus">Loading...</span></div>
+   <button onclick="toggleWarning()">TOGGLE WARNING</button>
+   <div class="item">Activity Logs <span id="logsStatus">Loading...</span></div>
+   <button onclick="toggleLogs()">TOGGLE ACTIVITY LOGS</button>
+   <p class="message" id="settingsMessage"></p>
+   <h2>📋 ACTIVITY LOGS</h2>
+   <button onclick="loadActivityLogs()">🔄 REFRESH LOGS</button>
+   <p class="message" id="logsMessage">Activity logs will appear here.</p>
+   <div id="activityLogsList"></div>
+  </div>
+
+  <button onclick="logout()" style="background:#a83248;color:white;animation:none">
+   LOGOUT
+  </button>
+ </div>
+
+ <div class="owner">OWNER: UBAIDULLAH BALOCH</div>
+
+ <footer>
+  Powered by UBAIDULLAH_MD<br>
+  © 2026 All Rights Reserved
+ </footer>
+
+</div>
+
+<script>
+// FIRE TYPING ANIMATION
+const fireText="UBAIDULLAH_MD";
+let fireIndex=0;
+const fireTitle=document.getElementById("fireTitle");
+
+function typeFire(){
+ if(fireIndex<=fireText.length){
+  fireTitle.textContent=fireText.slice(0,fireIndex);
+  fireIndex++;
+  setTimeout(typeFire,180);
+ }else{
+  setTimeout(()=>{
+   fireIndex=0;
+   typeFire();
+  },2000);
+ }
+}
+typeFire();
+
+// OWNER LOGIN
+let ownerKey="";
+
+async function login(){
+ const key=document.getElementById("ownerKey").value.trim();
+ const msg=document.getElementById("loginMessage");
+
+ if(!key){msg.textContent="Please enter Owner Key.";return}
+
+ try{
+  const r=await fetch("/api/status",{
+   headers:{"x-owner-key":key}
+  });
+  const d=await r.json();
+
+  if(!r.ok){
+   msg.textContent="Invalid Owner Key.";
+   return;
+  }
+
+  ownerKey=key;
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  showStatus(d.status);
+  await loadUsers();
+  await loadCommandSettings();
+  await loadBotSettings();
+  await loadActivityLogs();
+
+ }catch(e){
+  msg.textContent="Backend connection failed. Check Termux.";
+ }
+}
+
+// STATUS
+function showStatus(s){
+ const el=document.getElementById("botStatus");
+ el.textContent=s||"Unknown";
+ el.style.color=s==="connected"?"#00ff78":"#ffd166";
+}
+
+async function checkStatus(){
+ try{
+  const r=await fetch("/api/status",{
+   headers:{"x-owner-key":ownerKey}
+  });
+  const d=await r.json();
+
+  if(!r.ok){logout();return}
+  showStatus(d.status);
+
+ }catch(e){
+  document.getElementById("botStatus").textContent="Offline";
+ }
+}
+
+// PAIRING - OWNER ONLY
+async function pairBot(){
+ const btn=document.getElementById("pairButton");
+ const result=document.getElementById("pairResult");
+ const msg=document.getElementById("pairMessage");
+
+ btn.disabled=true;
+ btn.textContent="PLEASE WAIT...";
+ result.style.display="none";
+ msg.textContent="Requesting pairing code...";
+
+ try{
+  const r=await fetch("/api/pair",{
+   method:"POST",
+   headers:{"x-owner-key":ownerKey}
+  });
+
+  const d=await r.json();
+
+  if(d.pairingCode){
+   document.getElementById("pairCode").textContent=d.pairingCode;
+   result.style.display="block";
+  }
+
+  msg.textContent=d.message||"Request completed.";
+
+ }catch(e){
+  msg.textContent="Dashboard Error: "+e.message;
+  console.error("Pairing Dashboard Error:",e);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="GENERATE PAIRING CODE";
+ }
+}
+
+// COPY
+function copyCode(){
+ const code=document.getElementById("pairCode").textContent;
+ if(!code)return;
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(code).then(()=>{
+   document.getElementById("pairMessage").textContent="Code copied!";
+  }).catch(()=>{
+   document.getElementById("pairMessage").textContent="Please copy manually.";
+  });
+ }else{
+  document.getElementById("pairMessage").textContent="Please copy the code manually.";
+ }
+}
+
+
+ // USER MANAGEMENT
+ function escapeUserText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+   "&":"&amp;", "<":"&lt;", ">":"&gt;",
+   '"':"&quot;", "'":"&#39;"
+  })[c]);
+ }
+
+ async function loadUsers() {
+  const list = document.getElementById("usersList");
+  const msg = document.getElementById("usersMessage");
+
+  msg.textContent = "Loading users...";
+
+  try {
+   const r = await fetch("/api/users", {
+    headers: {"x-owner-key": ownerKey}
+   });
+   const d = await r.json();
+
+   if (!r.ok) throw new Error(d.message || "Users load nahi hue.");
+
+   list.innerHTML = "";
+
+   if (!d.users || d.users.length === 0) {
+    msg.textContent = "Abhi koi user linked nahi hai.";
+    return;
+   }
+
+   msg.textContent = "Total Users: " + d.users.length;
+
+   d.users.forEach(u => {
+    const row = document.createElement("div");
+    row.className = "user-row";
+
+    const status = u.status === "connected" ? "Online" : "Offline";
+    const statusColor = status === "Online" ? "#00ff78" : "#ffb347";
+
+    row.innerHTML = `
+     <p><b>Name:</b> ${escapeUserText(u.name || "Unknown")}</p>
+     <p><b>WhatsApp:</b> ${escapeUserText(u.phone)}</p>
+     <p><b>Status:</b> <span style="color:${statusColor}">${status}</span></p>
+     <p><b>Access:</b> ${u.blocked ? "Blocked" : "Active"}</p>
+     <div class="user-actions">
+      <button class="${u.blocked ? "user-unblock" : "user-block"}"
+       onclick="toggleUserBlock('${u.id}', ${!u.blocked})">
+       ${u.blocked ? "UNBLOCK" : "BLOCK"}
+      </button>
+      <button class="user-remove"
+       onclick="removeUser('${u.id}')">REMOVE</button>
+     </div>
+    `;
+
+    list.appendChild(row);
+   });
+
+  } catch (e) {
+   msg.textContent = e.message || "Backend connection failed.";
+  }
+ }
+
+ async function toggleUserBlock(id, blocked) {
+  const action = blocked ? "block" : "unblock";
+
+  try {
+   const r = await fetch("/api/users/" + encodeURIComponent(id) + "/" + action, {
+    method: "POST",
+    headers: {"x-owner-key": ownerKey}
+   });
+
+   const d = await r.json();
+   if (!r.ok) throw new Error(d.message || "Action failed.");
+
+   alert(blocked ? "User blocked." : "User unblocked.");
+   await loadUsers();
+
+  } catch (e) {
+   alert(e.message);
+  }
+ }
+
+ async function removeUser(id) {
+  if (!confirm("Kya aap waqai is user ko remove karna chahte hain? Iska WhatsApp session bhi logout ho jayega.")) return;
+
+  try {
+   const r = await fetch("/api/users/" + encodeURIComponent(id), {
+    method: "DELETE",
+    headers: {"x-owner-key": ownerKey}
+   });
+
+   const d = await r.json();
+   if (!r.ok) throw new Error(d.message || "Remove failed.");
+
+   alert("User successfully removed.");
+   await loadUsers();
+
+  } catch (e) {
+   alert(e.message);
+  }
+ }
+
+
+ 
+ // COMMANDS CONTROL
+ let commandSettings = {};
+
+ async function loadCommandSettings() {
+  const msg = document.getElementById("commandsMessage");
+  msg.textContent = "Loading commands...";
+
+  try {
+   const r = await fetch("/api/settings", {
+    headers: {"x-owner-key": ownerKey}
+   });
+   const d = await r.json();
+
+   if (!r.ok) throw new Error(d.message || "Settings load failed.");
+
+   commandSettings = d.settings.commands || {};
+   renderCommands();
+
+  } catch (e) {
+   msg.textContent = e.message;
+  }
+ }
+
+ function renderCommands() {
+  const list = document.getElementById("commandsList");
+  const msg = document.getElementById("commandsMessage");
+  list.innerHTML = "";
+
+  const names = Object.keys(commandSettings);
+
+  if (!names.length) {
+   msg.textContent = "Abhi koi command add nahi ki gayi.";
+   return;
+  }
+
+  msg.textContent = "Total Commands: " + names.length;
+
+  names.forEach(name => {
+   const enabled = commandSettings[name];
+   const row = document.createElement("div");
+   row.className = "command-row";
+
+   const label = document.createElement("span");
+   label.textContent = "." + name + " — " + (enabled ? "ON" : "OFF");
+
+   const btn = document.createElement("button");
+   btn.className = enabled ? "command-on" : "command-off";
+   btn.textContent = enabled ? "TURN OFF" : "TURN ON";
+   btn.onclick = () => toggleCommand(name);
+
+   row.appendChild(label);
+   row.appendChild(btn);
+   list.appendChild(row);
+  });
+ }
+
+ async function saveCommandSettings(changes) {
+  const r = await fetch("/api/settings", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json",
+    "x-owner-key": ownerKey
+   },
+   body: JSON.stringify({commands: changes})
+  });
+
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.message || "Settings save failed.");
+
+  commandSettings = d.settings.commands || {};
+  renderCommands();
+ }
+
+ async function addCommand() {
+  const input = document.getElementById("newCommandName");
+  const name = input.value.trim().replace(/^\./, "").toLowerCase();
+
+  if (!/^[a-z0-9_-]{1,40}$/.test(name)) {
+   alert("Command name sirf English letters, numbers, _ ya - mein likhein.");
+   return;
+  }
+
+  if (Object.prototype.hasOwnProperty.call(commandSettings, name)) {
+   alert("Ye command pehle se mojood hai.");
+   return;
+  }
+
+  try {
+   await saveCommandSettings({[name]: true});
+   input.value = "";
+   document.getElementById("commandsMessage").textContent = "Command setting saved.";
+  } catch (e) {
+   alert(e.message);
+  }
+ }
+
+ async function toggleCommand(name) {
+  try {
+   await saveCommandSettings({[name]: !commandSettings[name]});
+  } catch (e) {
+   alert(e.message);
+  }
+ }
+
+
+ 
+let botSettings={};
+
+async function loadBotSettings(){
+ const r=await fetch("/api/settings",{headers:{"x-owner-key":ownerKey}});
+ const d=await r.json();
+ if(!r.ok)throw new Error(d.message||"Settings load failed");
+ botSettings=d.settings||{};
+ document.getElementById("warningStatus").textContent=botSettings.warningEnabled?"ON":"OFF";
+ document.getElementById("logsStatus").textContent=botSettings.activityLogs?"ON":"OFF";
+}
+
+async function updateBotSetting(change){
+ const r=await fetch("/api/settings",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","x-owner-key":ownerKey},
+  body:JSON.stringify(change)
+ });
+ const d=await r.json();
+ if(!r.ok)throw new Error(d.message||"Settings save failed");
+ botSettings=d.settings||botSettings;
+ await loadBotSettings();
+ document.getElementById("settingsMessage").textContent="Settings saved successfully.";
+}
+
+async function toggleWarning(){
+ try{await updateBotSetting({warningEnabled:!botSettings.warningEnabled});}
+ catch(e){document.getElementById("settingsMessage").textContent=e.message;}
+}
+
+async function toggleLogs(){
+ try{await updateBotSetting({activityLogs:!botSettings.activityLogs});}
+ catch(e){document.getElementById("settingsMessage").textContent=e.message;}
+}
+
+
+async function loadActivityLogs(){
+ const msg=document.getElementById("logsMessage");
+ const list=document.getElementById("activityLogsList");
+ msg.textContent="Loading activity logs...";
+ try{
+  const r=await fetch("/api/activity-logs",{headers:{"x-owner-key":ownerKey}});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.message||"Logs load failed");
+  list.innerHTML="";
+  const logs=Array.isArray(d.logs)?d.logs:[];
+  if(!logs.length){msg.textContent="Abhi koi activity record nahi hai.";return;}
+  msg.textContent="Total Activities: "+logs.length;
+  logs.forEach(log=>{
+   const row=document.createElement("div");
+   row.className="user-row";
+   const action=document.createElement("p");
+   action.textContent=log.action||"Activity";
+   const details=document.createElement("p");
+   details.textContent=log.details||"";
+   const time=document.createElement("p");
+   time.textContent=log.timestamp?new Date(log.timestamp).toLocaleString():"";
+   row.append(action,details,time);
+   list.appendChild(row);
+  });
+ }catch(e){msg.textContent=e.message;}
+}
+
+// LOGOUT
+function logout(){
+ ownerKey="";
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+ document.getElementById("ownerKey").value="";
+ document.getElementById("loginMessage").textContent="Logged out.";
+ document.getElementById("pairResult").style.display="none";
+}
+</script>
+</body>
+</html>
