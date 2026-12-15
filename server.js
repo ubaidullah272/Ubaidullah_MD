@@ -2,6 +2,7 @@
 require("dotenv").config();
 
 const express = require("express");
+const cors = require("cors");
 const { rateLimit } = require("express-rate-limit");
 const pino = require("pino");
 const fs = require("fs");
@@ -19,6 +20,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json({ limit: "10kb" }));
+app.use(cors({origin:"https://ubaidullah272.github.io",methods:["GET","POST","PUT","PATCH","DELETE","OPTIONS"],allowedHeaders:["Content-Type","x-owner-key"]}));
 
 app.get("/owner.jpg", (req, res) => {
   res.sendFile(path.join(__dirname, "owner.jpg"));
