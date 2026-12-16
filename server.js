@@ -36,7 +36,7 @@ app.use("/api", rateLimit({
 const OWNER_KEY = process.env.OWNER_KEY;
 const OWNER_PHONE = (process.env.OWNER_PHONE || "").replace(/\D/g, "");
 
-const authFolder = path.join(__dirname, "sessions", "owner");
+const authFolder = path.join(__dirname, "sessions", "owner-pairing");
 const logger = pino({ level: "silent" });
 
 let sock = null;
@@ -450,8 +450,8 @@ app.post("/api/pair", ownerOnly, async (req, res) => {
       });
     }
 
-    await waitForPairingReady(bot);
 
+    await waitForPairingReady(bot);
     const code = await bot.requestPairingCode(OWNER_PHONE);
 
     pairingCode = code;
